@@ -1,0 +1,10 @@
+- [x] Update `Color.kt` with Deadlock aesthetic palette
+- [x] Update `Type.kt` to use Serif typography for headlines
+- [x] Update `Theme.kt` to apply the new palette and force dark theme
+- [x] Refactor `MainActivity.kt` UI components:
+    - [x] Apply vertical gradient background
+    - [x] Style `ActiveTaskView` with amber borders and glowing text
+    - [x] Update `DayPlanCard` with translucent dark background and amber highlights
+    - [x] Style `ProgressSummary` and `SearchAndFilterBar` to match theme
+- [x] Add dynamic "Uncomplete Task" button for finished tasks
+- [x] Verify build and visual consistency
