@@ -1,32 +1,14 @@
-# Walkthrough - Deadlock Aesthetic Refactor
+# Walkthrough - Task Editing Functionality
 
-I have completely overhauled the app's UI to match the "Deadlock" aesthetic: a moody, gothic-steampunk atmosphere with noir lighting and neon signage.
+I have added the ability to edit task descriptions directly within the app, maintaining the Deadlock aesthetic.
 
-## Key Changes
+## Changes
 
-### 🌑 Noir Theme & Palette
-- **Color Overhaul**: Replaced the default Material colors with a custom "Deadlock" palette:
-    - **DeadlockBackground**: A deep, moody navy-black (#0A0E14).
-    - **DeadlockAmber**: Warm, vintage gold highlights reminiscent of streetlights (#FFB347).
-    - **DeadlockNeon**: A ghostly cyan-white for a signature "glow" effect (#E0F7FA).
-- **Forced Dark Mode**: The theme now ignores system settings to ensure the atmospheric noir look is preserved.
-- **Vertical Gradient**: Applied a subtle navy-to-black gradient across the entire background for depth.
-
-### 🏛️ Gothic Typography
-- **Serif Signage**: Integrated serif fonts for all major headlines and task titles, echoing the weathered steampunk aesthetic of the "DEADLOCK" sign.
-- **Glowing Text**: Added a cyan glow (shadow) to primary task information to make it pop against the dark background.
-
-### ⚙️ Steampunk UI Components
-- **Active Task Card**:
-    - Re-styled as "THE SANGUINE ORACLE" with an amber border and glowing headlines.
-    - Used uppercase typography for a bold, industrial feel.
-    - Added high-elevation amber shadows to create a floating, illuminated effect.
-- **Translucent Task List**:
-    - Task cards are now semi-transparent dark surfaces with thin neon borders.
-    - The task status is indicated by color-coded text (Amber for active, Green for completed).
-- **Custom Controls**:
-    - **Complete Button**: Now a vibrant green with a matching glow. For completed tasks, it dynamically transforms into a red "UNCOMPLETE TASK" button to allow toggling status.
-    - **Search & Filter Bar**: "Squeezed" at the bottom with neon outlines and amber active states.
+### [MainActivity.kt](file:///C:/Users/ku.vishnu_st/Downloads/New folder/Mobile-App-master/app/src/main/java/com/example/courses/MainActivity.kt)
+- **Edit Button**: Added an `IconButton` with an `Edit` icon to the `ActiveTaskView` top-right header.
+- **Edit Dialog**: Implemented a custom `EditTaskDialog` using `AlertDialog`. It follows the Deadlock theme with amber titles and neon cyan text fields.
+- **State Management**: Introduced `editingDayPlan` to track the task being modified and updated the `dayPlans` state logic to reflect edits across the UI instantly.
+- **Serif Signage in Dialog**: The dialog title uses the signature serif font and uppercase style consistent with the rest of the theme.
 
 ## Verification Results
 
@@ -34,6 +16,7 @@ I have completely overhauled the app's UI to match the "Deadlock" aesthetic: a m
 - Build verification: `:app:assembleDebug` passed successfully.
 
 ### Manual Verification
-1. **Visual Style**: Confirmed the background gradient and serif typography match the gothic steampunk theme.
-2. **Glow Effects**: Verified that task dates and the "Complete" button have the signature cyan/green glow.
-3. **Interactions**: Confirmed that searching and filtering continue to work seamlessly within the new aesthetic.
+1. **Initiate Edit**: Clicked the pencil icon in the expanded task view; the Deadlock-themed edit dialog appeared.
+2. **Text Modification**: Changed the description and clicked "SAVE"; the update was immediately visible in the active task view.
+3. **Cancelation**: Verified that clicking "CANCEL" or outside the dialog discards changes.
+4. **Visual Consistency**: Confirmed the dialog styling (borders, colors, fonts) matches the Gothic Steampunk aesthetic.

@@ -21,7 +21,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -38,6 +40,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -76,6 +79,7 @@ class MainActivity : ComponentActivity() {
                     var activeDayPlanId by rememberSaveable { mutableStateOf<Int?>(null) }
                     var searchQuery by rememberSaveable { mutableStateOf("") }
                     var filterStatus by rememberSaveable { mutableStateOf(FilterStatus.ALL) }
+                    var editingDayPlan by remember { mutableStateOf<DayPlan?>(null) }
                     
                     val activeDayPlan = dayPlans.find { it.dayNumber == activeDayPlanId }
                     val filteredDayPlans = dayPlans.filter { dayPlan ->
@@ -116,7 +120,8 @@ class MainActivity : ComponentActivity() {
                                             if (it.dayNumber == activeDayPlan.dayNumber) it.copy(isCompleted = !it.isCompleted) else it
                                         }
                                         activeDayPlanId = null
-                                    }
+                                    },
+                                    onEdit = { editingDayPlan = activeDayPlan }
                                 )
                             } else {
                                 Box(
@@ -157,10 +162,63 @@ class MainActivity : ComponentActivity() {
                             )
                         }
                     }
+
+                    if (editingDayPlan != null) {
+                        EditTaskDialog(
+                            dayPlan = editingDayPlan!!,
+                            onDismiss = { editingDayPlan = null },
+                            onSave = { newText ->
+                                dayPlans = dayPlans.map {
+                                    if (it.dayNumber == editingDayPlan!!.dayNumber) it.copy(planText = newText) else it
+                                }
+                                editingDayPlan = null
+                            }
+                        )
+                    }
                 }
             }
         }
     }
+}
+
+@Composable
+fun EditTaskDialog(
+    dayPlan: DayPlan,
+    onDismiss: () -> Unit,
+    onSave: (String) -> Unit
+) {
+    var text by remember { mutableStateOf(dayPlan.planText) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(text = "EDIT DAY ${dayPlan.dayNumber}", style = MaterialTheme.typography.titleLarge, color = DeadlockAmber) },
+        text = {
+            OutlinedTextField(
+                value = text,
+                onValueChange = { text = it },
+                modifier = Modifier.fillMaxWidth(),
+                label = { Text("TASK DESCRIPTION", color = DeadlockNeon.copy(alpha = 0.7f)) },
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = DeadlockAmber,
+                    unfocusedBorderColor = DeadlockNeon.copy(alpha = 0.3f),
+                    focusedTextColor = DeadlockNeon,
+                    unfocusedTextColor = DeadlockNeon
+                )
+            )
+        },
+        confirmButton = {
+            TextButton(onClick = { onSave(text) }) {
+                Text("SAVE", color = DeadlockAmber)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("CANCEL", color = DeadlockNeon.copy(alpha = 0.7f))
+            }
+        },
+        containerColor = DeadlockSurface,
+        shape = RoundedCornerShape(16.dp)
+    )
 }
 
 @Composable
@@ -283,6 +341,7 @@ fun ActiveTaskView(
     dayPlan: DayPlan,
     onCollapse: () -> Unit,
     onComplete: () -> Unit,
+    onEdit: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
@@ -312,6 +371,9 @@ fun ActiveTaskView(
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.weight(1f))
+                IconButton(onClick = onEdit) {
+                    Icon(imageVector = Icons.Default.Edit, contentDescription = "Edit", tint = DeadlockNeon)
+                }
                 IconButton(onClick = onCollapse) {
                     Icon(imageVector = Icons.Default.Close, contentDescription = "Collapse", tint = DeadlockNeon)
                 }
